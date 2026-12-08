@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COURT REPLAY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: white;
+        }
+
+        header {
+            padding: 28px 20px;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #36d17c;
+            font-size: 28px;
+        }
+
+        header p {
+            color: #aab3bf;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        #galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            background: black;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h3 {
+            margin: 0 0 8px;
+        }
+
+        .video-info p {
+            color: #aab3bf;
+            font-size: 13px;
+        }
+
+        .vazio {
+            color: #aab3bf;
+            padding: 30px;
+            background: #161b22;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #7d8590;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>COURT REPLAY</h1>
+        <p>Seus melhores momentos em quadra</p>
+    </header>
+
+    <main>
+        <h2>Replays disponíveis</h2>
+
+        <section id="galeria">
+            <div class="vazio">
+                Carregando vídeos...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        COURT REPLAY © 2026
+    </footer>
+
+    <script>
+        async function carregarVideos() {
+            const galeria = document.getElementById("galeria");
+
+            try {
+                const resposta = await fetch("videos.json");
+                if (!resposta.ok) {
+                    throw new Error("Não foi possível carregar a lista.");
+                }
+
+                const videos = await resposta.json();
+
+                galeria.innerHTML = "";
+
+                if (videos.length === 0) {
+                    galeria.innerHTML =
+                        '<div class="vazio">Nenhum replay disponível ainda.</div>';
+                    return;
+                }
+
+                videos.forEach(video => {
+                    const card = document.createElement("article");
+                    card.className = "video-card";
+
+                    const player = document.createElement("video");
+                    player.controls = true;
+                    player.preload = "metadata";
+                    player.src = video.url;
+
+                    const info = document.createElement("div");
+                    info.className = "video-info";
+
+                    const titulo = document.createElement("h3");
+                    titulo.textContent = video.nome || "Replay da quadra";
+
+                    const data = document.createElement("p");
+                    data.textContent = video.data || "";
+
+                    info.appendChild(titulo);
+                    info.appendChild(data);
+
+                    card.appendChild(player);
+                    card.appendChild(info);
+
+                    galeria.appendChild(card);
+                });
+
+            } catch (erro) {
+                galeria.innerHTML =
+                    '<div class="vazio">Não foi possível carregar os replays.</div>';
+                console.error(erro);
+            }
+        }
+
+        carregarVideos();
+    </script>
+
+</body>
+</html>
