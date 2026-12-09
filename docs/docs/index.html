@@ -131,6 +131,37 @@
             font-weight: bold;
         }
 
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 0 16px;
+            margin-bottom: 22px;
+        }
+
+        .search-box:focus-within {
+            border-color: #36d17c;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #7d8590;
+        }
+
+
         #galeria {
             display: grid;
             grid-template-columns: repeat(
@@ -278,6 +309,18 @@
         </div>
 
     </section>
+
+    
+    <div class="search-box">
+        <span>🔎</span>
+        <input
+            type="search"
+            id="pesquisa"
+            placeholder="Pesquisar replay pelo nome ou data..."
+            autocomplete="off"
+        >
+    </div>
+
 
     <section id="galeria">
 
