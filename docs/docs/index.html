@@ -338,10 +338,67 @@
 
 <script>
 
-async function carregarVideos() {
+
+let todosVideos = [];
+
+function renderizarVideos(videos) {
 
     const galeria = document.getElementById("galeria");
     const contador = document.getElementById("contador");
+
+    galeria.innerHTML = "";
+
+    contador.textContent = videos.length + (
+        videos.length === 1 ? " REPLAY" : " REPLAYS"
+    );
+
+    if (videos.length === 0) {
+        galeria.innerHTML = `
+            <div class="vazio">
+                Nenhum replay encontrado.
+            </div>
+        `;
+        return;
+    }
+
+    videos.forEach(video => {
+
+        const card = document.createElement("article");
+        card.className = "video-card";
+
+        const player = document.createElement("video");
+        player.controls = true;
+        player.preload = "metadata";
+        player.playsInline = true;
+        player.src = video.url;
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = video.nome || "Replay da quadra";
+
+        const data = document.createElement("p");
+        data.textContent = video.data || "";
+
+        const tag = document.createElement("span");
+        tag.className = "video-tag";
+        tag.textContent = "● REPLAY DISPONÍVEL";
+
+        info.appendChild(titulo);
+        info.appendChild(data);
+        info.appendChild(tag);
+
+        card.appendChild(player);
+        card.appendChild(info);
+
+        galeria.appendChild(card);
+    });
+}
+
+async function carregarVideos() {
+
+    const galeria = document.getElementById("galeria");
 
     try {
 
@@ -354,80 +411,46 @@ async function carregarVideos() {
             throw new Error("Erro ao carregar vídeos.");
         }
 
-        const videos = await resposta.json();
+        todosVideos = await resposta.json();
 
-        galeria.innerHTML = "";
-
-        contador.textContent =
-            videos.length + (
-                videos.length === 1 ? " REPLAY" : " REPLAYS"
-            );
-
-        if (!videos.length) {
-
-            galeria.innerHTML = `
-                <div class="vazio">
-                    Nenhum replay disponível ainda.
-                </div>
-            `;
-
-            return;
-        }
-
-        videos.forEach(video => {
-
-            const card = document.createElement("article");
-            card.className = "video-card";
-
-            const player = document.createElement("video");
-            player.controls = true;
-            player.preload = "metadata";
-            player.playsInline = true;
-            player.src = video.url;
-
-            const info = document.createElement("div");
-            info.className = "video-info";
-
-            const titulo = document.createElement("h3");
-            titulo.textContent =
-                video.nome || "Replay da quadra";
-
-            const data = document.createElement("p");
-            data.textContent = video.data || "";
-
-            const tag = document.createElement("span");
-            tag.className = "video-tag";
-            tag.textContent = "● REPLAY DISPONÍVEL";
-
-            info.appendChild(titulo);
-            info.appendChild(data);
-            info.appendChild(tag);
-
-            card.appendChild(player);
-            card.appendChild(info);
-
-            galeria.appendChild(card);
-
-        });
+        renderizarVideos(todosVideos);
 
     } catch (erro) {
-
-        contador.textContent = "INDISPONÍVEL";
 
         galeria.innerHTML = `
             <div class="vazio">
                 Não foi possível carregar os replays.
-                Tente atualizar a página.
             </div>
         `;
 
         console.error(erro);
-
     }
-
 }
 
+// Pesquisa por nome ou data
+document.getElementById("pesquisa").addEventListener(
+    "input",
+    function() {
+
+        const termo = this.value
+            .toLowerCase()
+            .trim();
+
+        const filtrados = todosVideos.filter(video => {
+
+            const nome = (video.nome || "").toLowerCase();
+            const data = (video.data || "").toLowerCase();
+
+            return nome.includes(termo) ||
+                   data.includes(termo);
+        });
+
+        renderizarVideos(filtrados);
+    }
+);
+
 carregarVideos();
+
 
 </script>
 
