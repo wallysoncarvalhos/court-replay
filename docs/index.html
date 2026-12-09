@@ -131,6 +131,39 @@
             font-weight: bold;
         }
 
+        /* AVISO DE EXCLUSÃO AUTOMÁTICA */
+
+        .retencao {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #17251e;
+            border: 1px solid #294b3d;
+            border-radius: 12px;
+            padding: 17px 20px;
+            margin-bottom: 25px;
+        }
+
+        .retencao-icon {
+            color: #36d17c;
+            font-size: 30px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .retencao strong {
+            color: #36d17c;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .retencao p {
+            color: #aab3bf;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 7px 0 0;
+        }
+
         #galeria {
             display: grid;
             grid-template-columns: repeat(
@@ -230,6 +263,15 @@
             .stats h2 {
                 font-size: 18px;
             }
+
+            .retencao {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .retencao strong {
+                font-size: 11px;
+            }
         }
     </style>
 </head>
@@ -275,6 +317,24 @@
 
         <div class="counter" id="contador">
             0 REPLAYS
+        </div>
+
+    </section>
+
+    <!-- AVISO DE DISPONIBILIDADE DOS VÍDEOS -->
+
+    <section class="retencao">
+
+        <span class="retencao-icon">◷</span>
+
+        <div>
+            <strong>AVISO: DISPONIBILIDADE DOS REPLAYS</strong>
+
+            <p>
+                Os vídeos ficam disponíveis por até 24 horas
+                após a gravação. Depois desse período,
+                são excluídos automaticamente.
+            </p>
         </div>
 
     </section>
