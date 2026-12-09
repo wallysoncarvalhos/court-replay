@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>COURT REPLAY</title>
+    <title>COURT REPLAY | Galeria</title>
 
     <style>
         * {
@@ -16,161 +16,377 @@
             margin: 0;
             font-family: Arial, sans-serif;
             background: #0d1117;
-            color: white;
+            color: #fff;
         }
 
         header {
-            padding: 28px 20px;
             background: #161b22;
             border-bottom: 1px solid #30363d;
-            text-align: center;
+            padding: 25px 6%;
         }
 
-        header h1 {
+        .topbar {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #36d17c;
+            color: #07150e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
             margin: 0;
-            color: #36d17c;
-            font-size: 28px;
+            font-size: 23px;
         }
 
-        header p {
-            color: #aab3bf;
+        .brand h1 span {
+            color: #36d17c;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        .online {
+            color: #36d17c;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         main {
-            max-width: 1100px;
-            margin: 35px auto;
+            max-width: 1200px;
+            margin: 45px auto;
             padding: 0 20px;
         }
 
-        h2 {
+        .hero {
+            background: linear-gradient(120deg, #162b26, #14202b);
+            border: 1px solid #294b3d;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .hero small {
+            color: #36d17c;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 5vw, 42px);
+            margin: 12px 0;
+            line-height: 1.15;
+        }
+
+        .hero h2 span {
+            color: #36d17c;
+        }
+
+        .hero p {
+            color: #aab3bf;
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
             margin-bottom: 25px;
+        }
+
+        .stats h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .counter {
+            background: #17251e;
+            color: #36d17c;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         #galeria {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 22px;
         }
 
         .video-card {
             background: #161b22;
             border: 1px solid #30363d;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: #36d17c;
         }
 
         video {
-            width: 100%;
             display: block;
-            background: black;
+            width: 100%;
+            background: #000;
+            aspect-ratio: 16 / 9;
         }
 
         .video-info {
-            padding: 15px;
+            padding: 17px;
         }
 
         .video-info h3 {
-            margin: 0 0 8px;
+            margin: 0 0 10px;
+            font-size: 15px;
+            overflow-wrap: anywhere;
         }
 
         .video-info p {
-            color: #aab3bf;
+            color: #8b949e;
             font-size: 13px;
+            margin: 0;
+        }
+
+        .video-tag {
+            display: inline-block;
+            margin-top: 13px;
+            color: #36d17c;
+            background: #17251e;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
         }
 
         .vazio {
-            color: #aab3bf;
-            padding: 30px;
+            grid-column: 1 / -1;
             background: #161b22;
-            border-radius: 10px;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 40px 20px;
             text-align: center;
+            color: #aab3bf;
         }
 
         footer {
+            border-top: 1px solid #30363d;
+            padding: 25px 20px;
             text-align: center;
-            padding: 25px;
             color: #7d8590;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .brand h1 {
+                font-size: 19px;
+            }
+
+            .online {
+                font-size: 10px;
+            }
+
+            main {
+                margin-top: 25px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .stats h2 {
+                font-size: 18px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>WALLYSON REPLAY</h1>
-        <p>Seus melhores momentos em quadra</p>
-    </header>
+<header>
+    <div class="topbar">
 
-    <main>
+        <div class="brand">
+            <div class="brand-icon">▶</div>
+
+            <div>
+                <h1>COURT <span>REPLAY</span></h1>
+                <p>Sistema de Replay Esportivo</p>
+            </div>
+        </div>
+
+        <div class="online">● SISTEMA ONLINE</div>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <small>SEUS MELHORES MOMENTOS</small>
+
+        <h2>
+            CADA JOGADA.<br>
+            <span>UMA GRANDE MEMÓRIA.</span>
+        </h2>
+
+        <p>
+            Assista novamente aos melhores momentos
+            da sua partida.
+        </p>
+    </section>
+
+    <section class="stats">
+
         <h2>Replays disponíveis</h2>
 
-        <section id="galeria">
-            <div class="vazio">
-                Carregando vídeos...
-            </div>
-        </section>
-    </main>
+        <div class="counter" id="contador">
+            0 REPLAYS
+        </div>
 
-    <footer>
-        COURT REPLAY © 2026
-    </footer>
+    </section>
 
-    <script>
-        async function carregarVideos() {
-            const galeria = document.getElementById("galeria");
+    <section id="galeria">
 
-            try {
-                const resposta = await fetch("videos.json");
-                if (!resposta.ok) {
-                    throw new Error("Não foi possível carregar a lista.");
-                }
+        <div class="vazio">
+            Carregando replays...
+        </div>
 
-                const videos = await resposta.json();
+    </section>
 
-                galeria.innerHTML = "";
+</main>
 
-                if (videos.length === 0) {
-                    galeria.innerHTML =
-                        '<div class="vazio">Nenhum replay disponível ainda.</div>';
-                    return;
-                }
+<footer>
+    COURT REPLAY © 2026 — Sistema de Replay Esportivo
+</footer>
 
-                videos.forEach(video => {
-                    const card = document.createElement("article");
-                    card.className = "video-card";
+<script>
 
-                    const player = document.createElement("video");
-                    player.controls = true;
-                    player.preload = "metadata";
-                    player.src = video.url;
+async function carregarVideos() {
 
-                    const info = document.createElement("div");
-                    info.className = "video-info";
+    const galeria = document.getElementById("galeria");
+    const contador = document.getElementById("contador");
 
-                    const titulo = document.createElement("h3");
-                    titulo.textContent = video.nome || "Replay da quadra";
+    try {
 
-                    const data = document.createElement("p");
-                    data.textContent = video.data || "";
+        const resposta = await fetch(
+            "videos.json?t=" + Date.now(),
+            { cache: "no-store" }
+        );
 
-                    info.appendChild(titulo);
-                    info.appendChild(data);
-
-                    card.appendChild(player);
-                    card.appendChild(info);
-
-                    galeria.appendChild(card);
-                });
-
-            } catch (erro) {
-                galeria.innerHTML =
-                    '<div class="vazio">Não foi possível carregar os replays.</div>';
-                console.error(erro);
-            }
+        if (!resposta.ok) {
+            throw new Error("Erro ao carregar vídeos.");
         }
 
-        carregarVideos();
-    </script>
+        const videos = await resposta.json();
+
+        galeria.innerHTML = "";
+
+        contador.textContent =
+            videos.length + (
+                videos.length === 1 ? " REPLAY" : " REPLAYS"
+            );
+
+        if (!videos.length) {
+
+            galeria.innerHTML = `
+                <div class="vazio">
+                    Nenhum replay disponível ainda.
+                </div>
+            `;
+
+            return;
+        }
+
+        videos.forEach(video => {
+
+            const card = document.createElement("article");
+            card.className = "video-card";
+
+            const player = document.createElement("video");
+            player.controls = true;
+            player.preload = "metadata";
+            player.playsInline = true;
+            player.src = video.url;
+
+            const info = document.createElement("div");
+            info.className = "video-info";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent =
+                video.nome || "Replay da quadra";
+
+            const data = document.createElement("p");
+            data.textContent = video.data || "";
+
+            const tag = document.createElement("span");
+            tag.className = "video-tag";
+            tag.textContent = "● REPLAY DISPONÍVEL";
+
+            info.appendChild(titulo);
+            info.appendChild(data);
+            info.appendChild(tag);
+
+            card.appendChild(player);
+            card.appendChild(info);
+
+            galeria.appendChild(card);
+
+        });
+
+    } catch (erro) {
+
+        contador.textContent = "INDISPONÍVEL";
+
+        galeria.innerHTML = `
+            <div class="vazio">
+                Não foi possível carregar os replays.
+                Tente atualizar a página.
+            </div>
+        `;
+
+        console.error(erro);
+
+    }
+
+}
+
+carregarVideos();
+
+</script>
 
 </body>
 </html>
