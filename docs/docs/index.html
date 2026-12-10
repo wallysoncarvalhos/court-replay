@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>COURT REPLAY | Galeria</title>
+    <title>CHAMPOINT SPORTS | Court Replay</title>
 
     <style>
         * {
@@ -19,10 +19,12 @@
             color: #fff;
         }
 
+        /* CABEÇALHO CHAMPOINT */
+
         header {
-            background: #161b22;
+            background: #061326;
             border-bottom: 1px solid #30363d;
-            padding: 25px 6%;
+            padding: 10px 20px;
         }
 
         .topbar {
@@ -30,48 +32,14 @@
             margin: auto;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            background: #36d17c;
-            color: #07150e;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 21px;
-            font-weight: bold;
         }
 
-        .brand h1 {
-            margin: 0;
-            font-size: 23px;
-        }
-
-        .brand h1 span {
-            color: #36d17c;
-        }
-
-        .brand p {
-            margin: 5px 0 0;
-            color: #8b949e;
-            font-size: 12px;
-        }
-
-        .online {
-            color: #36d17c;
-            font-size: 12px;
-            font-weight: bold;
+        .champoint-logo {
+            display: block;
+            width: 100%;
+            max-width: 959px;
+            height: auto;
         }
 
         main {
@@ -164,6 +132,8 @@
             margin: 7px 0 0;
         }
 
+        /* GALERIA */
+
         #galeria {
             display: grid;
             grid-template-columns: repeat(
@@ -239,17 +209,11 @@
             margin-top: 60px;
         }
 
+        /* CELULARES */
+
         @media (max-width: 600px) {
             header {
-                padding: 20px;
-            }
-
-            .brand h1 {
-                font-size: 19px;
-            }
-
-            .online {
-                font-size: 10px;
+                padding: 10px 12px;
             }
 
             main {
@@ -281,16 +245,11 @@
 <header>
     <div class="topbar">
 
-        <div class="brand">
-            <div class="brand-icon">▶</div>
-
-            <div>
-                <h1>COURT <span>REPLAY</span></h1>
-                <p>Sistema de Replay Esportivo</p>
-            </div>
-        </div>
-
-        <div class="online">● SISTEMA ONLINE</div>
+        <img
+            src="champoint.webp"
+            alt="CHAMPOINT SPORTS - Sistema de Replay Esportivo"
+            class="champoint-logo"
+        >
 
     </div>
 </header>
@@ -350,7 +309,7 @@
 </main>
 
 <footer>
-    COURT REPLAY © 2026 — Sistema de Replay Esportivo
+    CHAMPOINT SPORTS © 2026 — Sistema de Replay Esportivo
 </footer>
 
 <script>
