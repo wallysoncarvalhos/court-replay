@@ -19,12 +19,12 @@
             color: #fff;
         }
 
-        /* CABEÇALHO CHAMPOINT */
+        /* CABEÇALHO */
 
         header {
             background: #061326;
             border-bottom: 1px solid #30363d;
-            padding: 10px 20px;
+            padding: 10px 4%;
         }
 
         .topbar {
@@ -32,14 +32,50 @@
             margin: auto;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            gap: 15px;
         }
 
-        .champoint-logo {
-            display: block;
-            width: 100%;
-            max-width: 959px;
-            height: auto;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid #078df5;
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 25px;
+            color: #fff;
+        }
+
+        .brand-text h1 span {
+            color: #078df5;
+        }
+
+        .brand-text p {
+            margin: 5px 0 0;
+            color: #aab3bf;
+            font-size: 13px;
+        }
+
+        .online {
+            color: #36d17c;
+            background: #123326;
+            border: 1px solid #236b49;
+            padding: 11px 16px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
         }
 
         /* CONTEÚDO PRINCIPAL */
@@ -223,6 +259,33 @@
                 padding: 10px 12px;
             }
 
+            .topbar {
+                gap: 8px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-logo {
+                width: 58px;
+                height: 58px;
+                border-radius: 10px;
+            }
+
+            .brand-text h1 {
+                font-size: 17px;
+            }
+
+            .brand-text p {
+                font-size: 10px;
+            }
+
+            .online {
+                font-size: 8px;
+                padding: 8px 9px;
+            }
+
             main {
                 margin-top: 25px;
             }
@@ -245,21 +308,45 @@
             }
         }
 
+        @media (max-width: 380px) {
+            .online {
+                font-size: 7px;
+                padding: 7px;
+            }
+
+            .brand-text h1 {
+                font-size: 15px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-<!-- CABEÇALHO -->
+<!-- CABEÇALHO CHAMPOINT -->
 
 <header>
     <div class="topbar">
 
-        <img
-            src="champoint-banner.webp"
-            alt="CHAMPOINT SPORTS - Sistema de Replay Esportivo"
-            class="champoint-logo"
-        >
+        <div class="brand">
+
+            <img
+                src="champoint.webp"
+                alt="Logo CHAMPOINT SPORTS"
+                class="brand-logo"
+            >
+
+            <div class="brand-text">
+                <h1>CHAMPOINT <span>SPORTS</span></h1>
+                <p>Sistema de Replay Esportivo</p>
+            </div>
+
+        </div>
+
+        <div class="online">
+            ● SISTEMA ONLINE
+        </div>
 
     </div>
 </header>
